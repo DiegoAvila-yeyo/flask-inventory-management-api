@@ -4,16 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Zenith Café & Co. | Café de Especialidad en Xalapa</title>
-    <link rel="stylesheet" href="/app/static/css/style.css">
-    <link rel="icon" href="images/favicon.png" type="image/png">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    
+    <link rel="icon" href="{{ url_for('static', filename='images/favicon.png') }}" type="image/png">
+    
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
 </head>
 <body>
 
     <header class="header">
         <div class="container">
-            <a href="index.html" class="logo">Zenith Café & Co.</a>
-            <nav class="nav-menu">
+            <a href="{{ url_for('api.hello_world') }}" class="logo">Zenith Café & Co.</a> <nav class="nav-menu">
                 <ul>
                     <li><a href="#menu">Menú</a></li>
                     <li><a href="#about">Nuestra Historia</a></li>
@@ -29,7 +30,7 @@
         <section class="hero-section">
             <div class="hero-video-container">
                 <video autoplay muted loop playsinline class="hero-video">
-                    <source src="/app/static/css/images/coffee-beans.mp4.mp4" type="video/mp4">
+                    <source src="{{ url_for('static', filename='images/coffee-beans.mp4.mp4') }}" type="video/mp4">
                 </video>
             </div>
             <div class="hero-content">
@@ -48,7 +49,7 @@
                     <a href="#" class="btn-text">Descubre más sobre nosotros →</a>
                 </div>
                 <div class="image-content">
-                    <img src="/app/static/css/images/cafe-interior-1.jpg" alt="Interior de la cafetería Zenith Café & Co.">
+                    <img src="{{ url_for('static', filename='images/cafe-interior-1.jpg') }}" alt="Interior de la cafetería Zenith Café & Co.">
                 </div>
             </div>
         </section>
@@ -66,19 +67,19 @@
 
                 <div class="menu-items-grid">
                     <div class="menu-item">
-                        <img src="/app/static/css/images/espresso.jpg" alt="Espresso">
+                        <img src="{{ url_for('static', filename='images/espresso.jpg') }}" alt="Espresso">
                         <h3>Espresso Clásico</h3>
                         <p>Intenso y aromático, la base de nuestra pasión.</p>
                         <span class="price">$45 MXN</span>
                     </div>
                     <div class="menu-item">
-                        <img src="/app/static/css/images/latte.jpg" alt="Latte Art">
+                        <img src="{{ url_for('static', filename='images/latte.jpg') }}" alt="Latte Art">
                         <h3>Latte Arte</h3>
                         <p>La combinación perfecta de leche vaporizada y espresso, con arte en cada taza.</p>
                         <span class="price">$65 MXN</span>
                     </div>
                     <div class="menu-item">
-                        <img src="/app/static/css/images/cold-brew.jpg" alt="Cold Brew">
+                        <img src="{{ url_for('static', filename='images/cold-brew.jpg') }}" alt="Cold Brew">
                         <h3>Cold Brew Infusión</h3>
                         <p>Preparación lenta para un sabor suave y baja acidez.</p>
                         <span class="price">$70 MXN</span>
@@ -93,10 +94,10 @@
                 <h2>Galería de Experiencias</h2>
                 <p class="section-description">Momentos capturados en nuestro espacio.</p>
                 <div class="image-gallery-grid">
-                    <img src="/app/static/css/images/gallery-1.jpg" alt="Ambiente de Zenith Café">
-                    <img src="/app/static/css/images/gallery-2.jpg" alt="Área de trabajo">
-                    <img src="/app/static/css/images/gallery-3.jpg" alt="Repostería">
-                    <img src="/app/static/css/images/gallery-4.jpg" alt="Detalle de planta">
+                    <img src="{{ url_for('static', filename='images/gallery-1.jpg') }}" alt="Ambiente de Zenith Café">
+                    <img src="{{ url_for('static', filename='images/gallery-2.jpg') }}" alt="Área de trabajo">
+                    <img src="{{ url_for('static', filename='images/gallery-3.jpg') }}" alt="Repostería">
+                    <img src="{{ url_for('static', filename='images/gallery-4.jpg') }}" alt="Detalle de planta">
                 </div>
             </div>
         </section>
@@ -142,9 +143,9 @@
                     </ul>
                 </div>
                 <div class="social-links">
-                    <a href="https://instagram.com/zenithcafe" target="_blank"><img src="images/instagram-icon.png" alt="Instagram"></a>
-                    <a href="https://facebook.com/zenithcafe" target="_blank"><img src="images/facebook-icon.png" alt="Facebook"></a>
-                    <a href="https://tiktok.com/@zenithcafe" target="_blank"><img src="images/tiktok-icon" alt="TikTok"></a>
+                    <a href="https://instagram.com/zenithcafe" target="_blank"><img src="{{ url_for('static', filename='images/instagram-icon.png') }}" alt="Instagram"></a>
+                    <a href="https://facebook.com/zenithcafe" target="_blank"><img src="{{ url_for('static', filename='images/facebook-icon.png') }}" alt="Facebook"></a>
+                    <a href="https://tiktok.com/@zenithcafe" target="_blank"><img src="{{ url_for('static', filename='images/tiktok-icon.png') }}" alt="TikTok"></a>
                 </div>
             </div>
             <div class="copyright">
@@ -154,28 +155,6 @@
         </div>
     </footer>
 
-    <script>
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                document.querySelector(this.getAttribute('href')).scrollIntoView({
-                    behavior: 'smooth'
-                });
-            });
-        });
-
-        // ELIMINAMOS EL SCRIPT DE STICKY HEADER YA QUE NO ES NECESARIO
-        // window.addEventListener('scroll', function() {
-        //     const header = document.querySelector('.header');
-        //     if (window.scrollY > 50) { // Adjust value as needed
-        //         header.classList.add('scrolled');
-        //     } else {
-        //         header.classList.remove('scrolled');
-        //     }
-        // });
-    </script>
-</body>
-</html>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
 </body>
 </html>

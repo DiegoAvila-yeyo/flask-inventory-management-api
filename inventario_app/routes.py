@@ -1,9 +1,10 @@
 
 from .models import Product, SessionLocal 
-from flask import jsonify, request, Blueprint
+from flask import jsonify, request, Blueprint, render_template
 
-    
-api = Blueprint('api', __name__) 
+web = Blueprint('web', __name__)
+   
+api_bp = Blueprint('api_bp', __name__) 
 
 
 def get_db():
@@ -14,12 +15,12 @@ def get_db():
         db.close() 
 
 
-@api.route('/')
+@web.route('/')
 def hello_world():
-    return 'Hello! The Coffee Shop Backend API is running!'
+    return render_template('index.html')
 
 
-@api.route('/inventory', methods=['GET']) 
+@api_bp.route('/inventory', methods=['GET']) 
 def get_inventory():
     db = get_db() 
     products_db = db.query(Product).all() 
@@ -36,7 +37,7 @@ def get_inventory():
     return jsonify(inventory_list) 
 
 
-@api.route('/inventory', methods=['POST'])
+@api_bp.route('/inventory', methods=['POST'])
 def create_product():
     db = get_db()
     
@@ -61,7 +62,7 @@ def create_product():
     }), 201
     
 
-@api.route('/inventory/<int:product_id>', methods=['PUT']) 
+@api_bp.route('/inventory/<int:product_id>', methods=['PUT']) 
 def update_product(product_id):
     db = get_db()
     
@@ -89,7 +90,7 @@ def update_product(product_id):
         "message": f"Product with ID {product_id} successfully updated."
     }), 200
 
-@api.route('/inventory/<int:product_id>', methods=['DELETE']) 
+@api_bp.route('/inventory/<int:product_id>', methods=['DELETE']) 
 def delete_product(product_id):
     db = get_db()
     
